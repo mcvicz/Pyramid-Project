@@ -1,0 +1,110 @@
+PIRAMIDA - INSTRUKCJA OBSLUGI
+==============================
+
+1. O PROGRAMIE
+--------------
+Program rozwiazuje zadanie 6 (piramida ze szkieletami). Piramida jest
+modelowana jako graf nieskierowany: wierzcholki to komory, krawedzie to
+korytarze laczace komory.
+
+Wchodzimy do jednej, wskazanej komory wejsciowej (numer "s"). Pochodnia
+ma zasieg P komor liczony po liczbie korytarzy (BFS-distance). Korytarz
+jest "w zasiegu pochodni" wtedy i tylko wtedy, gdy oba jego konce maja
+odleglosc nie wieksza niz P od komory wejsciowej. W kazdym takim korytarzu
+lezy dokladnie jeden szkielet.
+
+Program liczy liczbe szkieletow oraz wypisuje dodatkowo:
+- liczbe komor w zasiegu pochodni,
+- liste korytarzy, w ktorych lezy szkielet.
+
+Algorytm: BFS z komory wejsciowej z ograniczeniem glebokosci P, nastepnie
+jedno przejscie po liscie krawedzi i zliczenie spelniajacych warunek.
+Zlozonosc: O(N + M).
+
+
+2. FORMAT PLIKU WEJSCIOWEGO
+---------------------------
+Plik tekstowy w kodowaniu UTF-8. Pierwsza linia:
+
+    N M P s
+
+gdzie:
+  N - liczba komor (1..N),
+  M - liczba korytarzy,
+  P - zasieg pochodni (liczba calkowita >= 0),
+  s - numer komory wejsciowej (1..N).
+
+Nastepne M linii zawiera po dwie liczby - koncow korytarza:
+
+    u v
+
+Graf jest nieskierowany. Dozwolone sa korytarze rownolegle (multigraf -
+dwa korytarze miedzy tymi samymi komorami licza sie jako dwa osobne).
+Petle wlasne (u = v) sa odrzucane z komunikatem bledu.
+
+Linie puste i linie zaczynajace sie znakiem '#' (komentarze) sa ignorowane.
+
+PRZYKLAD:
+
+    5 6 2 1
+    1 2
+    2 3
+    3 4
+    4 5
+    1 3
+    2 4
+
+Komor: 5, korytarzy: 6, zasieg pochodni: 2, wejscie: komora nr 1.
+Oczekiwany wynik dla tego przykladu: 5 szkieletow.
+
+
+3. URUCHOMIENIE
+---------------
+Program mozna uruchomic na dwa sposoby:
+
+A) z argumentem - sciezka do pliku z danymi:
+
+       program.exe dane.txt
+
+   lub (jezeli odpalamy ze zrodel):
+
+       python main.py dane.txt
+
+B) bez argumentu - program zapyta o sciezke po uruchomieniu:
+
+       program.exe
+       Podaj sciezke do pliku z danymi: dane.txt
+
+   Wariant B jest pomyslany dla osoby, ktora dwukrotnie kliknie .exe
+   z poziomu Eksploratora Windows.
+
+
+4. CO PROGRAM WYPISUJE
+----------------------
+Na standardowe wyjscie:
+- naglowek z parametrami (N, M, P, s),
+- liczbe komor w zasiegu pochodni,
+- liczbe korytarzy ze szkieletami,
+- liste korytarzy ze szkieletami (pary "u -- v"),
+- na koniec linie "LICZBA SZKIELETOW: N" - to glowna odpowiedz.
+
+W razie blednych danych lub problemu z plikiem - komunikat bledu
+na standardowe wyjscie bledow (stderr) i kod wyjscia 2.
+
+
+5. OGRANICZENIA
+---------------
+- Tylko Python 3 i biblioteka standardowa (sys, collections).
+- Plik wejsciowy musi byc tekstem UTF-8 (BOM dozwolony).
+- Petle wlasne sa odrzucane.
+- Maksymalny rozmiar grafu - ograniczony pamiecia maszyny;
+  algorytm dziala w czasie O(N + M).
+
+
+6. PRZYKLADY BLEDOW (z trescia komunikatu)
+------------------------------------------
+- "Pierwsza linia musi zawierac dokladnie 4 liczby: N M P s ..."
+- "Numer komory wejsciowej s=... jest poza zakresem 1..N ..."
+- "Liczba linii z korytarzami ... nie zgadza sie z deklarowanym M=..."
+- "Linia korytarza nr ...: petla wlasna (k-k) nie jest dozwolona."
+- "Nie znaleziono pliku '...'."

@@ -1,0 +1,21 @@
+# Przykladowe dane wejsciowe dla projektu "Piramida".
+# Piramida: 10 komor, 15 korytarzy, zasieg pochodni P=3, wejscie w komorze 1.
+#
+# Struktura: glowny korytarz 1-2-3-4-5-6, kilka odgalezien bocznych,
+# komora 10 lezy daleko od wejscia (dystans 4 - poza zasiegiem pochodni).
+10 15 3 1
+1 2
+2 3
+3 4
+4 5
+5 6
+2 7
+3 7
+4 8
+5 8
+6 9
+9 10
+1 3
+2 4
+7 8
+8 9
