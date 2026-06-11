@@ -1,31 +1,23 @@
-# -*- coding: utf-8 -*-
-# Skrypt uruchamia main.py na kazdym pliku testowym z katalogu ./testy
-# i porownuje glowna odpowiedz (liczbe szkieletow) z plikiem _oczekiwane.txt.
-# Wynik: PASS/FAIL dla kazdego testu plus podsumowanie i kod wyjscia.
-
 import os
 import re
 import sys
 import subprocess
 
-# Katalog tego pliku (zeby skrypt dzialal niezaleznie od cwd).
 HERE = os.path.dirname(os.path.abspath(__file__))
 TESTS_DIR = os.path.join(HERE, "testy")
 MAIN_PY = os.path.join(HERE, "main.py")
 
-# Regex na linie "LICZBA SZKIELETOW: N" wypisywana przez main.py.
 SKELETON_LINE = re.compile(r"LICZBA SZKIELETOW:\s*(\d+)")
 
 
 def find_test_pairs():
-    """Zwraca posortowana liste par (plik_testowy, plik_oczekiwany)."""
     pairs = []
     for name in sorted(os.listdir(TESTS_DIR)):
         if name.endswith("_oczekiwane.txt"):
             continue
         if not name.endswith(".txt"):
             continue
-        base = name[:-4]  # bez ".txt"
+        base = name[:-4]
         expected = os.path.join(TESTS_DIR, base + "_oczekiwane.txt")
         if not os.path.isfile(expected):
             print("OSTRZEZENIE: brak pliku oczekiwanego dla testu '{0}'".format(name))
@@ -35,16 +27,13 @@ def find_test_pairs():
 
 
 def read_expected(path):
-    """Wczytuje plik z oczekiwana liczba szkieletow (pierwsza liczba w pliku)."""
     with open(path, "r", encoding="utf-8-sig") as f:
         text = f.read().strip()
-    # Pierwsze slowo powinno byc liczba.
     first_token = text.split()[0] if text else ""
     return int(first_token)
 
 
 def run_main_on(test_file):
-    """Uruchamia main.py jako podproces, zwraca (stdout, stderr, returncode)."""
     result = subprocess.run(
         [sys.executable, MAIN_PY, test_file],
         capture_output=True,
@@ -55,7 +44,6 @@ def run_main_on(test_file):
 
 
 def extract_skeleton_count(stdout):
-    """Wyciaga liczbe szkieletow z wyjscia programu."""
     m = SKELETON_LINE.search(stdout)
     if not m:
         return None

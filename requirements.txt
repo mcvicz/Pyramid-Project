@@ -1,3 +1,0 @@
-# Projekt korzysta wylacznie z biblioteki standardowej Pythona 3
-# (sys, collections, os, re, subprocess - tylko w skrypcie testowym).
-# Brak zewnetrznych zaleznosci.
