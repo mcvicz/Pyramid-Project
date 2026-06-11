@@ -14,6 +14,16 @@ przejść od komory wejściowej.
 
 ## Jak uruchomić program
 
+a. poprzez plik wykonywalny program.exe :
+
+Dwukrotnie kliknąć w program.exe a następnie wybrać odpowiednią opcje.
+
+Opcja `1` pozwala podać ścieżkę do pliku (np. dane.txt). Po wyświetleniu wyniku lub komunikatu
+o błędzie program wraca do menu, dzięki czemu można wczytać kolejne dane.
+Opcja `2` zamyka program.
+
+b. poprzez konsole:
+
 Do uruchomienia potrzebny jest Python 3. Program nie wymaga instalowania
 dodatkowych bibliotek.
 
@@ -39,7 +49,37 @@ Program można uruchomić bez nazwy pliku:
 python main.py
 ```
 
-W takim przypadku poprosi o podanie ścieżki do pliku.
+W takim przypadku, podobnie jak po dwukrotnym kliknięciu `program.exe`,
+wyświetli się menu:
+
+```text
+1. Wczytaj dane
+2. Wyjdz
+```
+
+
+## Blokada przez Microsoft Defender
+
+Programy utworzone za pomocą PyInstallera mogą czasami zostać błędnie
+rozpoznane jako zagrożenie. Wynika to między innymi z tego, że samodzielnie
+utworzony plik `.exe` nie ma podpisu cyfrowego ani historii reputacji.
+
+Poniższe kroki należy wykonać wyłącznie wtedy, gdy `program.exe` został
+samodzielnie utworzony z pliku `main.py` znajdującego się w tym projekcie.
+Nie należy przywracać plików pochodzących z nieznanego źródła.
+
+Jeżeli Microsoft Defender przeniósł program do kwarantanny:
+
+1. Otwórz aplikację **Zabezpieczenia Windows**.
+2. Wybierz **Ochrona przed wirusami i zagrożeniami**.
+3. Otwórz **Historia ochrony**.
+4. Znajdź wpis dotyczący pliku `program.exe`.
+5. Rozwiń szczegóły i wybierz **Akcje**, a następnie **Przywróć**.
+6. Jeżeli plik zostanie wykryty ponownie, wróć do tego wpisu i wybierz
+   **Akcje**, a następnie **Zezwól na urządzeniu**.
+
+Jeżeli Defender usunął plik zamiast przenieść go do kwarantanny, należy najpierw
+wybrać **Zezwól na urządzeniu**, a następnie ponownie utworzyć `program.exe`.
 
 
 ## Przygotowanie danych

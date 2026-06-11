@@ -125,8 +125,6 @@ def read_file_utf8(path):
 
 
 def get_input_path():
-    if len(sys.argv) >= 2:
-        return sys.argv[1]
     try:
         path = input("Podaj sciezke do pliku z danymi: ").strip()
     except EOFError:
@@ -168,30 +166,55 @@ def run(path):
     return count
 
 
-def main():
-    try:
-        path = get_input_path()
-    except ValueError as e:
-        print("BLAD: {0}".format(e), file=sys.stderr)
-        sys.exit(2)
-
+def process_file(path):
     try:
         run(path)
+        return 0
     except FileNotFoundError:
         print("BLAD: Nie znaleziono pliku '{0}'.".format(path), file=sys.stderr)
-        sys.exit(2)
     except PermissionError:
         print("BLAD: Brak uprawnien do odczytu pliku '{0}'.".format(path), file=sys.stderr)
-        sys.exit(2)
     except UnicodeDecodeError:
         print(
             "BLAD: Plik '{0}' nie jest poprawnym tekstem UTF-8.".format(path),
             file=sys.stderr,
         )
-        sys.exit(2)
     except ValueError as e:
         print("BLAD danych wejsciowych: {0}".format(e), file=sys.stderr)
-        sys.exit(2)
+    return 2
+
+
+def interactive_menu():
+    while True:
+        print("\n" + "=" * 60)
+        print("PIRAMIDA ZE SZKIELETAMI")
+        print("=" * 60)
+        print("1. Wczytaj dane")
+        print("2. Wyjdz")
+
+        try:
+            choice = input("Wybierz opcje [1-2]: ").strip()
+        except EOFError:
+            choice = "2"
+
+        if choice == "1":
+            try:
+                path = get_input_path()
+            except ValueError as e:
+                print("BLAD: {0}".format(e), file=sys.stderr)
+                continue
+            process_file(path)
+        elif choice == "2":
+            print("Koniec programu.")
+            return
+        else:
+            print("Nieprawidlowa opcja. Wybierz 1 lub 2.")
+
+
+def main():
+    if len(sys.argv) >= 2:
+        sys.exit(process_file(sys.argv[1]))
+    interactive_menu()
 
 
 if __name__ == "__main__":
